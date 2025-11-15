@@ -1,53 +1,99 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Toaster } from './components/ui/sonner';
+import { AuthProvider } from './utils/authContext';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import ProductsPage from './pages/ProductsPage';
+import ArticlesPage from './pages/ArticlesPage';
+import ArticleDetailPage from './pages/ArticleDetailPage';
+import ContactPage from './pages/ContactPage';
+import LoginPage from './pages/admin/LoginPage';
+import AdminLayout from './pages/admin/AdminLayout';
+import Dashboard from './pages/admin/Dashboard';
+import './App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
+function App() {
   useEffect(() => {
-    helloWorldApi();
+    const savedLang = localStorage.getItem('language');
+    if (!savedLang) {
+      localStorage.setItem('language', 'id');
+    }
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+    <AuthProvider>
+      <Router>
+        <div className="App">
+          <Routes>
+            {/* Public Routes with Navbar/Footer */}
+            <Route
+              path="/*"
+              element={
+                <>
+                  <Navbar />
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/products" element={<ProductsPage />} />
+                    <Route path="/articles" element={<ArticlesPage />} />
+                    <Route path="/articles/:slug" element={<ArticleDetailPage />} />
+                    <Route path="/contact" element={<ContactPage />} />
+                  </Routes>
+                  <Footer />
+                </>
+              }
+            />
 
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+            {/* Admin Login (no layout) */}
+            <Route path="/admin/login" element={<LoginPage />} />
+
+            {/* Admin Routes with Admin Layout */}
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route
+                path="categories"
+                element={
+                  <div className="text-center py-12">
+                    <h2 className="text-2xl font-bold mb-4">Categories Management</h2>
+                    <p className="text-gray-600">Coming soon - Full CRUD interface</p>
+                  </div>
+                }
+              />
+              <Route
+                path="products"
+                element={
+                  <div className="text-center py-12">
+                    <h2 className="text-2xl font-bold mb-4">Products Management</h2>
+                    <p className="text-gray-600">Coming soon - Full CRUD interface</p>
+                  </div>
+                }
+              />
+              <Route
+                path="articles"
+                element={
+                  <div className="text-center py-12">
+                    <h2 className="text-2xl font-bold mb-4">Articles Management</h2>
+                    <p className="text-gray-600">Coming soon - Full CRUD interface</p>
+                  </div>
+                }
+              />
+              <Route
+                path="page-content"
+                element={
+                  <div className="text-center py-12">
+                    <h2 className="text-2xl font-bold mb-4">Page Content Management</h2>
+                    <p className="text-gray-600">Coming soon - Full CRUD interface</p>
+                  </div>
+                }
+              />
+            </Route>
+          </Routes>
+
+          <Toaster position="top-right" richColors />
+        </div>
+      </Router>
+    </AuthProvider>
   );
 }
 
