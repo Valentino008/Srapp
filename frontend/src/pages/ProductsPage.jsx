@@ -52,25 +52,26 @@ const ProductsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50" data-testid="products-page">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-4" style={{ fontFamily: 'var(--font-header)' }}>
-            {lang === 'id' ? 'Produk Kami' : 'Our Products'}
+    <div className="min-h-screen bg-white" data-testid="products-page">
+      {/* Page Header */}
+      <div className="bg-[#2EC866] text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-5xl font-bold" style={{ fontFamily: 'var(--font-header)' }}>
+            {lang === 'id' ? 'KATALOG PRODUK' : 'PRODUCT CATALOGUE'}
           </h1>
-          <p className="text-gray-600">
-            {lang === 'id' ? 'Jelajahi koleksi lengkap produk kami' : 'Explore our complete product collection'}
-          </p>
         </div>
+      </div>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sidebar */}
-          <aside className="lg:w-64 flex-shrink-0">
-            <div className="bg-white rounded-xl p-6 sticky top-24">
+          {/* Left Sidebar */}
+          <aside className="lg:w-80 flex-shrink-0">
+            <div className="bg-gray-50 border border-gray-200 p-6 sticky top-24">
               {/* Search */}
-              <div className="mb-6">
-                <label className="block text-sm font-semibold mb-2">{t('common.search')}</label>
+              <div className="mb-8">
+                <label className="block text-lg font-bold mb-3" style={{ fontFamily: 'var(--font-header)' }}>
+                  {t('common.search')}
+                </label>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <Input
@@ -78,7 +79,7 @@ const ProductsPage = () => {
                     placeholder={t('common.searchPlaceholder')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 border-gray-300"
                     data-testid="product-search-input"
                   />
                 </div>
@@ -86,16 +87,16 @@ const ProductsPage = () => {
 
               {/* Categories */}
               <div>
-                <h3 className="text-sm font-semibold mb-3">
-                  {lang === 'id' ? 'Kategori' : 'Categories'}
+                <h3 className="text-lg font-bold mb-4" style={{ fontFamily: 'var(--font-header)' }}>
+                  {lang === 'id' ? 'KATEGORI' : 'CATEGORIES'}
                 </h3>
-                <div className="space-y-1">
+                <div className="space-y-2">
                   <button
                     onClick={() => setSelectedCategory(null)}
-                    className={`w-full text-left px-4 py-2 rounded-lg transition ${
+                    className={`w-full text-left px-4 py-3 border-l-4 transition font-medium ${
                       selectedCategory === null
-                        ? 'bg-[#2EC866] text-white'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        ? 'border-[#2EC866] bg-[#2EC866]/10 text-[#2EC866]'
+                        : 'border-transparent text-gray-700 hover:border-gray-300 hover:bg-gray-100'
                     }`}
                     data-testid="category-all"
                   >
@@ -105,10 +106,10 @@ const ProductsPage = () => {
                     <button
                       key={category.id}
                       onClick={() => setSelectedCategory(category.id)}
-                      className={`w-full text-left px-4 py-2 rounded-lg transition ${
+                      className={`w-full text-left px-4 py-3 border-l-4 transition font-medium ${
                         selectedCategory === category.id
-                          ? 'bg-[#2EC866] text-white'
-                          : 'text-gray-700 hover:bg-gray-100'
+                          ? 'border-[#2EC866] bg-[#2EC866]/10 text-[#2EC866]'
+                          : 'border-transparent text-gray-700 hover:border-gray-300 hover:bg-gray-100'
                       }`}
                       data-testid={`category-${category.slug}`}
                     >
@@ -133,32 +134,35 @@ const ProductsPage = () => {
                 {products.map((product) => (
                   <div
                     key={product.id}
-                    className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group cursor-pointer"
+                    className="bg-white border border-gray-200 overflow-hidden hover:shadow-xl transition cursor-pointer group"
                     onClick={() => openProductModal(product)}
                     data-testid={`product-card-${product.slug}`}
                   >
-                    <div className="aspect-square bg-gray-100 overflow-hidden">
+                    <div className="aspect-square bg-gray-50 overflow-hidden">
                       {product.images?.[0] && (
                         <img
                           src={product.images[0].url}
                           alt={product[`name_${lang}`]}
-                          className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                         />
                       )}
                     </div>
-                    <div className="p-6">
-                      <h3 className="text-xl font-semibold mb-2" style={{ fontFamily: 'var(--font-header)' }}>
+                    <div className="p-6 text-center">
+                      <h3 className="text-xl font-bold mb-3" style={{ fontFamily: 'var(--font-header)' }}>
                         {product[`name_${lang}`]}
                       </h3>
                       <p className="text-gray-600 mb-4 line-clamp-2">{product[`summary_${lang}`]}</p>
                       {product.price_amount && (
-                        <p className="text-lg font-bold text-[#2EC866]">
+                        <p className="text-xl font-bold text-[#2EC866] mb-4">
                           {new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-US', {
                             style: 'currency',
                             currency: product.price_currency || 'IDR'
                           }).format(product.price_amount)}
                         </p>
                       )}
+                      <Button className="w-full bg-[#2EC866] hover:bg-[#177C22]">
+                        LEARN MORE
+                      </Button>
                     </div>
                   </div>
                 ))}
