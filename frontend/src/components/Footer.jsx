@@ -36,29 +36,29 @@ const Footer = () => {
   const info = contactInfo?.[`value_${lang}`] || {};
 
   return (
-    <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white" data-testid="footer">
+    <footer className="bg-black text-white" data-testid="footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
-            <h3 className="text-2xl font-bold text-[#2EC866] mb-4" style={{ fontFamily: 'var(--font-header)' }}>
+            <h3 className="text-3xl font-bold text-[#2EC866] mb-4" style={{ fontFamily: 'var(--font-header)' }}>
               SRAPP
             </h3>
-            <p className="text-gray-300 mb-4">
+            <p className="text-gray-400 mb-4">
               {info.company || 'SRAPP Photo Products'}
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-300 hover:text-[#2EC866] transition">
+              <a href="#" className="text-gray-400 hover:text-[#2EC866] transition">
                 <Facebook className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-300 hover:text-[#2EC866] transition">
+              <a href="#" className="text-gray-400 hover:text-[#2EC866] transition">
                 <Instagram className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-300 hover:text-[#2EC866] transition">
+              <a href="#" className="text-gray-400 hover:text-[#2EC866] transition">
                 <Twitter className="h-5 w-5" />
               </a>
               {info.whatsapp && (
-                <a href={info.whatsapp} className="text-gray-300 hover:text-[#2EC866] transition">
+                <a href={info.whatsapp} className="text-gray-400 hover:text-[#2EC866] transition">
                   <MessageCircle className="h-5 w-5" />
                 </a>
               )}
