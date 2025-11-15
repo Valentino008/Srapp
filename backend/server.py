@@ -21,8 +21,11 @@ load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
+db_name = os.environ.get('DB_NAME', 'srapp_database')
+print(f"[INIT] Connecting to MongoDB: {mongo_url}")
+print(f"[INIT] Using database: {db_name}")
 client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ.get('DB_NAME', 'srapp_database')]
+db = client[db_name]
 
 # JWT Configuration
 SECRET_KEY = os.environ.get('JWT_SECRET_KEY', 'srapp-secret-key-change-in-production')
