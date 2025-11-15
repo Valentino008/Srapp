@@ -8,8 +8,9 @@ import os
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
+db_name = os.environ.get('DB_NAME', 'srapp_database')
 client = AsyncIOMotorClient(mongo_url)
-db = client['srapp_database']
+db = client[db_name]
 
 async def seed_database():
     print("Seeding database...")
