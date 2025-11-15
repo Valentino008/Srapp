@@ -243,18 +243,21 @@ async def register(user_data: UserCreate):
 
 @api_router.post("/auth/login", response_model=Token)
 async def login(credentials: UserLogin):
-    logger.info(f"Login attempt for email: {credentials.email}")
+    print(f"[DEBUG] Login attempt for email: {credentials.email}")
     user_doc = await db.users.find_one({"email": credentials.email}, {"_id": 0})
+    print(f"[DEBUG] User found: {user_doc is not None}")
     if not user_doc:
-        logger.warning(f"User not found: {credentials.email}")
+        print(f"[DEBUG] User not found: {credentials.email}")
         raise HTTPException(status_code=401, detail="Invalid email or password")
     
-    logger.info(f"User found, verifying password")
-    if not verify_password(credentials.password, user_doc['password_hash']):
-        logger.warning(f"Invalid password for: {credentials.email}")
+    print(f"[DEBUG] Verifying password")
+    password_valid = verify_password(credentials.password, user_doc['password_hash'])
+    print(f"[DEBUG] Password valid: {password_valid}")
+    if not password_valid:
+        print(f"[DEBUG] Invalid password for: {credentials.email}")
         raise HTTPException(status_code=401, detail="Invalid email or password")
     
-    logger.info(f"Login successful for: {credentials.email}")
+    print(f"[DEBUG] Login successful for: {credentials.email}")
     user = User(**user_doc)
     access_token = create_access_token(data={"sub": user.email})
     return Token(access_token=access_token, token_type="bearer", user=user)
